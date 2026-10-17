@@ -1,0 +1,15 @@
+section,role,status,path,window,notes
+WRF,observational nudging,core,wrf/observational_nudging,input-dependent,LiDAR data permission needed
+WRF,representative namelists,reference,wrf/representative_runs,site-specific,not all production cases
+Coupling,WRF-to-OpenFOAM Fortran,source,coupling/WRFextraction_mod2,WRF time steps,needs NetCDF and author attribution
+Coupling,Site2 inlet correction,core,coupling/MMC_processing/data_rewrite_new_newtest_org_modbc.py,input-dependent,contains observation-derived constants; not public yet
+Solver,terrainSolver_mod2_new5,core,openfoam/terrainSolver_mod2_new5,CFD time stepping,OpenFOAM 2.3.1 plus custom libs
+3.1,WS WD TKE,core branches,analysis/section_3_1,mode dependent,do not overwrite 1h stats
+3.2,DA levels TKE metrics,v40 main,analysis/section_3_2,mode dependent,same method locks needed
+3.3,inflow and response,main,analysis/section_3_3,method dependent,separate from VTK extraction
+3.3,streamwise extract + plot,main,analysis/section_3_3,4 x 10-min blocks,five-case mapping cross-checked
+3.4,inlet-correction statistics,reference,analysis/section_3_4,1h / single set,no re-computation done
+VTK,8-case extract,main,analysis/vtk/01_extract_four_times.py,4 x 10-min blocks,4 times each
+VTK,8-case plot,main,analysis/vtk/02_plot_four_times.py,4 x 10-min blocks,4 times each
+VTK,local comparisons,main,analysis/vtk/03_compare_clouds_local_four_times.py,4 x 10-min blocks,4 times each
+MATLAB,case-specific scripts,reference,analysis/matlab_reference,source-specific,method legacy/reference only

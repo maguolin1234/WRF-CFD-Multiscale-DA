@@ -1,0 +1,9 @@
+case_key,site_period,solver_output_times_seconds,n_blocks,block_duration_min,purpose,time_alignment_note
+S1_15_NoDA,Site 1 15-16,1790;2390;2990;3600,4,10,VTK/streamwise/cloud four-block mean,normal 610 s last interval; use resolver
+S1_15_DA,Site 1 15-16,2981;3581;4181;4781,4,10,VTK/streamwise/cloud four-block mean,solver offsets differ from NoDA
+S1_15_IC,Site 1 15-16,2981;3581;4181;4781,4,10,VTK/streamwise/cloud four-block mean,Site 1 corrected production case
+S2_04_NoDA,Site 2 04-05,5300;5900;6500;7100,4,10,VTK/streamwise/cloud four-block mean,Site2 04 NoDA output times
+S2_04_modk_inflow,Site 2 04-05,5390;5990;6590;7190,4,10,VTK/streamwise/cloud four-block mean,90 s numerical offset vs other case; physical alignment not proven
+S2_20_NoDA,Site 2 20-21,5390;5990;6590;7190,4,10,VTK/streamwise/cloud four-block mean,last four of available six in some older workflows
+S2_20_DA,Site 2 20-21,5390;5990;6590;7190,4,10,VTK/streamwise/cloud four-block mean,last four of available six in some older workflows
+S2_20_IC,Site 2 20-21,5390;5990;6590;7190,4,10,VTK/streamwise/cloud four-block mean,Site2 bc_mod1; last four
