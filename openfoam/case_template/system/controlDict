@@ -1,0 +1,72 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.6                                   |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+  #include        "../setUp"
+
+  application     terrainSolver_mod2_new5;
+
+  libs              ("/path/to/hpc_user/software/GoldWindNUAA/lib/linux64IccDPOpt/libGoldWindNUAA.so");
+
+  startFrom         startTime;
+
+  startTime       7050;
+
+  startTimeMean  6610;
+
+  startTimeCorr  6610;
+
+  stopAt            endTime;
+
+  endTime        7200;
+
+  deltaT            0.005;
+
+  writeControl      adjustableRunTime;
+
+  writeInterval     10; 
+
+  purgeWrite        5;
+
+  writeFormat       binary;
+
+  writePrecision    12;
+
+  writeCompression  compressed;
+
+  timeFormat        general;
+
+  timePrecision     16;
+
+  runTimeModifiable yes;
+
+  adjustTimeStep    yes;
+
+  maxCo             0.75;
+
+  maxDeltaT         25.0;
+
+  functions
+  {
+
+      #include "sampling/probeData"
+     #include "sampling/sliceData"
+     //  #include "sampling/internalfaceData"
+       //  #include "sampling/sliceData_interfaceface"
+
+  }
+
+// ************************************************************************* //
+

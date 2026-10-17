@@ -1,0 +1,95 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.6                                   |
+|   \\  /    A nd           | Web:      http://www.OpenFOAM.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include        "../setUp"
+ 
+dimensions      [0 1 -1 0 0 0 0];
+ 
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    lower
+    { 
+              type           zeroGradient;      
+    }
+     //  $name
+      //{
+         //    type            velocityABLWallFunction;
+         //   print           true;
+        //  U               U;
+        //   value           $internalField;
+      //}
+         $name
+        {
+           type            uniformFixedValue;
+        value           uniform (0 0 0);
+        uniformValue    constant (0 0 0);
+        }
+    upper
+    {
+        type            slip;
+    }
+    south
+    {
+        type            timeVaryingMappedInletOutlet;
+        setAverage      0;
+        fixesValue      false;
+        valueFraction   uniform 0;
+        refValue        uniform (0 0 0);
+        value           uniform (0 0 0);
+        peturb          1e-05;
+        offset          (0 0 0);
+    }
+    north
+    {
+        type            timeVaryingMappedInletOutlet;
+        setAverage      0;
+        fixesValue      false;
+        valueFraction   uniform 0;
+        refValue        uniform (0 0 0);
+        value           uniform (0 0 0);
+        peturb          1e-05;
+        offset          (0 0 0);
+    }
+    west
+    {
+        type            timeVaryingMappedInletOutlet;
+        setAverage      0;
+        fixesValue      false;
+        valueFraction   uniform 0;
+        refValue        uniform (0 0 0);
+        value           uniform (0 0 0);
+        peturb          1e-05;
+        offset          (0 0 0);
+    }
+    east
+    {
+        type            timeVaryingMappedInletOutlet;
+        setAverage      0;
+        fixesValue      false;
+        peturb          1e-05;
+        offset          (0 0 0);
+        valueFraction   uniform 0;
+        refValue        uniform (0 0 0);
+        value           uniform (0 0 0);
+    }
+}
+
+
+
+// ************************************************************************* //
